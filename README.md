@@ -1,6 +1,14 @@
 # Duckworks
 
-Your first order is **eight rubber ducks**. You have one block of rubber, three machines and a button marked **Turbo**. The repair crew would prefer you leave it alone.
+You run a rubber duck factory.
+
+Start with one block of rubber. Choose how many machines you want and how many pieces each machine cuts. Every piece becomes a rubber duck.
+
+Want to go faster? Hit Turbo. Too fast? The conveyor belt jams. Fix it yourself or wait for the maintenance crew.
+
+Even if you close your browser, the factory keeps running.
+
+All 12 Inngest primitives, just to make rubber ducks.
 
 **[Run the factory →](https://duckworks.bismansahni.workers.dev/)** · [Find all 12 Inngest primitives](#the-12-inngest-primitives) · [Run locally](#run-locally)
 
