@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#bfe8f8" />
+    <meta
+      name="description"
+      content="Run a toy rubber duck factory. Split rubber into pieces, manage the conveyor belts and see how big your flock gets."
+    />
+    <title>Duckworks · Rubber Duck Factory</title>
+    <link rel="icon" href="/duck.svg" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><img src="/duck.svg" alt="" />Duckworks</h1>
+        <nav aria-label="Factory tools">
+          <button id="workflow" aria-label="View Inngest workflow" title="See the Inngest workflow">
+            <i data-lucide="workflow"></i><span>Workflow</span><strong id="progress">0/12</strong>
+          </button>
+          <button id="sound" class="circle" aria-label="Turn sound on" title="Turn sound on">
+            <i data-lucide="volume-x"></i>
+          </button>
+          <button id="help" class="circle" aria-label="Replay tour" title="Replay tour">
+            <i data-lucide="circle-help"></i>
+          </button>
+        </nav>
+      </header>
+      <div id="diagram" role="status" hidden></div>
+      <section id="world" aria-label="Duck factory">
+        <div id="shade"></div>
+        <canvas aria-hidden="true"></canvas>
+        <canvas id="offline" hidden aria-hidden="true"></canvas>
+        <div id="stations" aria-hidden="true"></div>
+        <button
+          id="crown"
+          class="spot"
+          aria-label="Follow the crowned duck’s workflow"
+          title="Follow the crowned duck"
+        ></button>
+        <div id="status" hidden>
+          <div><span id="meter"></span> <strong id="count"></strong></div>
+          <div id="track"><div></div></div>
+        </div>
+      </section>
+      <section id="dock">
+        <div id="intro" hidden>
+          <div class="welcome">
+            <h2>Run a rubber duck factory</h2>
+            <p>
+              Start with one rubber block. Each machine splits every piece again. Each final piece becomes a
+              duck.
+            </p>
+          </div>
+          <div id="sample" aria-label="Two machines that split each piece in two make four ducks">
+            <img src="/parts/block.webp" alt="" />
+            <i data-lucide="arrow-right"></i>
+            <span><img src="/parts/block.webp" alt="" /><img src="/parts/block.webp" alt="" /></span>
+            <i data-lucide="arrow-right"></i>
+            <span
+              ><img src="/parts/front.webp" alt="" /><img src="/parts/front.webp" alt="" /><img
+                src="/parts/front.webp"
+                alt="" /><img src="/parts/front.webp" alt=""
+            /></span>
+          </div>
+          <div class="welcome-actions">
+            <button class="primary" id="learn">Show me <i data-lucide="arrow-right"></i></button>
+            <button id="free">Skip tour</button>
+          </div>
+        </div>
+        <form id="setup" novalidate>
+          <div id="multipliers" class="dial">
+            <label for="base">Pieces per split <small>2–16</small></label>
+            <div class="stepper">
+              <button type="button" aria-label="Fewer pieces" data-change="-1">
+                <i data-lucide="minus"></i>
+              </button>
+              <input
+                id="base"
+                value="2"
+                type="text"
+                inputmode="numeric"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="button" aria-label="More pieces" data-change="1">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <div id="machines" class="dial">
+            <label for="stages">Machines <small>1–12</small></label>
+            <div class="stepper">
+              <button type="button" aria-label="Fewer machines" data-change="-1">
+                <i data-lucide="minus"></i>
+              </button>
+              <input
+                id="stages"
+                value="3"
+                type="text"
+                inputmode="numeric"
+                maxlength="24"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="button" aria-label="More machines" data-change="1">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <button id="start" class="primary" type="submit">
+            <i data-lucide="play" fill="currentColor"></i>Start factory
+          </button>
+        </form>
+        <div id="repair" hidden>
+          <div>
+            <div id="repairTitle">Belt jam!</div>
+            <p id="cause">Turbo was too fast for one belt.</p>
+            <div id="crew"></div>
+          </div>
+          <button id="clear" class="primary" aria-describedby="cause crew">Clear the belt</button>
+        </div>
+        <div id="warning" hidden>
+          <strong id="seconds" aria-hidden="true"></strong>
+          <div>
+            <b>One belt can’t keep up!</b>
+            <p>Add a belt to prevent a jam.</p>
+          </div>
+        </div>
+        <div id="actions" hidden>
+          <button id="turbo" title="Double the feed speed. Turbo needs two belts." aria-pressed="false">
+            <i data-lucide="zap"></i><span>Turbo<small>2× speed</small></span>
+          </button>
+          <button id="split" title="Share the load to avoid a jam and ship in parallel" aria-pressed="false">
+            <i data-lucide="split"></i><span>Add belt<small>Prevent jams</small></span>
+          </button>
+        </div>
+        <div id="finish" hidden>
+          <div class="ticket">
+            <button id="answer" title="See the exact number"></button>
+            <span id="recap"></span>
+          </div>
+          <button id="again" class="primary"><i data-lucide="rotate-ccw"></i>Play again</button>
+        </div>
+      </section>
+      <aside id="hint" hidden>
+        <span id="instruction" aria-live="polite"></span>
+        <button id="next" aria-label="Next tip" title="Next tip"><i data-lucide="arrow-right"></i></button>
+        <button id="skip" title="Skip tour" aria-label="Skip tour"><i data-lucide="x"></i></button>
+      </aside>
+      <div id="notice" hidden role="status"></div>
+      <div id="sr" class="sr" role="status"></div>
+    </main>
+    <dialog id="inspector">
+      <div class="modalTop">
+        <h2>Inside Duckworks</h2>
+        <button class="circle" aria-label="Close" id="close"><i data-lucide="x"></i></button>
+      </div>
+      <div id="tabs">
+        <button id="receiptTab">Your flock</button
+        ><button id="traceTab">Inngest <span id="liveCount"></span></button>
+      </div>
+      <section id="receipt"></section>
+      <section id="trace">
+        <div id="rows"></div>
+        <button id="reject" hidden>Test a duplicate order</button>
+      </section>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "duckworks",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "duckworks",
+      "database_id": "7a3bec6b-b717-4b67-87e0-94ec358a90ef",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "ratelimits": [{ "name": "STARTS", "namespace_id": "124130", "simple": { "limit": 15, "period": 60 } }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "logs": { "enabled": true, "invocation_logs": false },
+  },
+  "dev": { "ip": "127.0.0.1", "port": 4130 },
+}

@@ -1,0 +1,40 @@
+{
+  "name": "duckworks",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "npm run build && node scripts/dev.mjs",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "check": "npm run build && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "inngest": "4.27.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "lucide": "^0.562.0",
+    "three": "^0.187.0",
+    "vite": "^7.3.0",
+    "wrangler": "4.173.1"
+  },
+  "overrides": {
+    "inngest": {
+      "zod": "4.6.7",
+      "@opentelemetry/auto-instrumentations-node": "0.81.0"
+    },
+    "@opentelemetry/api": "1.9.1"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "protobufjs": true,
+    "workerd": true
+  }
+}

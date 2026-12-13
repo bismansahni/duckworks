@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.local/
+.inngest/
+.env
+.env.*
+*.log
+.DS_Store
+.wrangler/
+.dev.vars
+.dev.vars.*
+worker-configuration.d.ts

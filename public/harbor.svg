@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="none">
+ <defs>
+ <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="coast" x2="0" y2="1"><stop stop-color="#80c5d2"/><stop offset="1" stop-color="#b6e0db"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#a5e6e8"/><stop offset=".6" stop-color="#8bd6e2"/><stop offset="1" stop-color="#67c6dc"/></linearGradient>
+ <path id="cloud" d="M0 100q4-31 48-28Q58 36 96 49C111-18 206-8 209 54Q245 42 253 78Q289 72 299 100Z" fill="url(#haze)"/>
+ <g id="shimmer" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M0 0h36m12 0h8M62-20h11m12 0h57M6 26h16M111 31h46m15 0h17"/></g>
+ <path id="gull" d="M0 0Q12 0 17 10Q25 0 36 2" fill="none" stroke="#3b829c" stroke-width="3" stroke-linecap="round"/>
+ </defs>
+ <g opacity=".78">
+ <use href="#cloud" transform="translate(-102 216) scale(1.4 1.25)"/>
+ <use href="#cloud" transform="translate(1190 187) scale(.76 .7)"/>
+ <use href="#cloud" transform="translate(1344 277) scale(1.35 1.16)"/>
+ <use href="#cloud" transform="translate(236 132) scale(.54 .5)"/>
+ <use href="#cloud" transform="translate(83 397) scale(.7 .8)"/>
+ </g>
+ <g opacity=".72">
+ <use href="#gull" transform="translate(272 285) rotate(-11)"/><use href="#gull" transform="translate(325 263) rotate(12) scale(.64)"/><use href="#gull" transform="translate(238 301) rotate(7) scale(.5)"/>
+ <use href="#gull" transform="translate(1237 327) rotate(15) scale(.8)"/><use href="#gull" transform="translate(1298 299) rotate(-7) scale(.65)"/>
+ </g>
+ <path d="M0 507Q47 472 133 548Q201 516 258 562Q327 528 388 586L0 592M1167 592Q1251 518 1362 559Q1418 514 1476 535Q1526 471 1600 466V592Z" fill="url(#coast)" opacity=".57"/>
+ <path d="M0 530Q37 500 98 561Q126 548 168 582H0M1366 585Q1418 541 1462 571Q1519 500 1600 518V591Z" fill="url(#coast)"/>
+ <path d="M0 585H1600V960H0Z" fill="url(#sea)"/>
+ <g opacity=".51">
+ <use href="#shimmer" x="17" y="621"/><use href="#shimmer" x="226" y="654"/><use href="#shimmer" x="1391" y="629"/>
+ <use href="#shimmer" x="1230" y="690"/><use href="#shimmer" x="65" y="796"/><use href="#shimmer" x="1364" y="819"/>
+ <use href="#shimmer" x="1167" y="904"/><use href="#shimmer" x="362" y="894"/>
+ </g>
+ <g opacity=".49" fill="none" stroke-linecap="round" stroke="#ffffff" stroke-width="2">
+ <path d="M104 586h284M1088 585h267M19 596h61M211 624h151M1305 614h108M0 702h109m17 0h53M1423 729h129m14 0h57M235 735h165M37 894h107m1355-13h46"/>
+ </g>
+</svg>
